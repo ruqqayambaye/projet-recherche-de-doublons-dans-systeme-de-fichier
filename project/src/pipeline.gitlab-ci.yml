@@ -1,0 +1,27 @@
+image : ubuntu :latest
+stages :
+ -build
+ -test
+ -package
+build:
+  stage : build
+  script :
+    -apt-get update && apt-get install -y gcc
+    -gcc -o monexecutable *.c
+  artifacts:
+      paths: 
+          -monexecutable
+      expire_in: 1 week 
+test: 
+    stage: test
+    script:
+        - ./monexecutable
+package:
+    stage:package
+    image:alpine:latest   
+    script :
+        -echo "Bienvenue"
+        -echo TAG = ${CI_COMMIT_TAG}      
+    only : 
+         -tags
+           
